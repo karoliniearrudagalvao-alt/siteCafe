@@ -1,0 +1,416 @@
+:root {
+  --marrom-cafe: #352116;      /* Fundo principal / Escuro */
+  --marrom-medio: #4a2f20;     /* Variação para cards e hover */
+  --caramelo: #b4895b;         /* Destaque, bordas e títulos */
+  --caramelo-claro: #d6c1a9;   /* Textos secundários no fundo escuro */
+  --creme-fundo: #f7f2eb;      /* Fundo claro alternado */
+  --texto-escuro: #2b1a12;     /* Texto no fundo claro */
+}
+
+/* 2. Reset Básico */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background-color: var(--creme-fundo);
+  color: var(--texto-escuro);
+  line-height: 1.6;
+  
+  /* Faz o site ocupar 100% da altura da tela */
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+
+/* 3. Cabeçalho (Fundo Escuro + Detalhes Caramelo) */
+header {
+  background-color: var(--marrom-cafe);
+  color: var(--caramelo);
+  padding: 1.2rem 5%;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  border-bottom: 3px solid var(--caramelo);
+}
+
+header h2 {
+  font-size: 1.6rem;
+  letter-spacing: 1px;
+  order: 2;
+}
+
+header img {
+  width: 75px;
+  height: auto;
+  order: 1;
+  /* Elimina qualquer diferença de pixel entre o JPG e o fundo CSS */
+  mix-blend-mode: lighten;
+}
+
+header nav {
+  order: 3;
+}
+
+header nav ul {
+  list-style: none;
+  display: flex;
+  gap: 1.8rem;
+}
+
+header nav a {
+  text-decoration: none;
+  color: var(--caramelo-claro);
+  font-weight: 600;
+  transition: color 0.3s ease;
+}
+
+header nav a:hover {
+  color: var(--caramelo);
+  border-bottom: 2px solid var(--caramelo);
+  padding-bottom: 4px;
+}
+
+/* 4. Título Principal / Banner (Fundo Caramelo + Texto Marrom) */
+main h1 {
+  background-color: var(--caramelo);
+  color: var(--marrom-cafe);
+  text-align: center;
+  padding: 3.5rem 1.5rem;
+  font-size: 2.4rem;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 1.5px;
+}
+main {
+  /* Faz o conteúdo principal empurrar o rodapé para o final da tela */
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+/* 5. Seção "Por que nos escolher" em formato de Cards */
+.porqueEscolher {
+  max-width: 1150px;
+  margin: 3.5rem auto;
+  padding: 0 1.5rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2rem;
+}
+
+/* Estilo individual de cada Card */
+.porqueEscolher section {
+  background-color: var(--marrom-cafe);
+  color: var(--caramelo-claro);
+  padding: 2rem;
+  border-radius: 12px;
+  border-top: 5px solid var(--caramelo);
+  box-shadow: 0 8px 20px rgba(53, 33, 22, 0.15);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.porqueEscolher section:hover {
+  transform: translateY(-6px);
+  background-color: var(--marrom-medio);
+  box-shadow: 0 12px 25px rgba(53, 33, 22, 0.25);
+}
+
+/* Variação visual no card central para dar destaque */
+.porqueEscolher section:nth-child(2) {
+  background-color: var(--caramelo);
+  color: var(--marrom-cafe);
+  border-top: 5px solid var(--marrom-cafe);
+}
+
+.porqueEscolher section:nth-child(2) h4 {
+  color: var(--marrom-cafe);
+  border-bottom-color: rgba(53, 33, 22, 0.3);
+}
+
+.porqueEscolher h4 {
+  color: var(--caramelo);
+  font-size: 1.3rem;
+  margin-bottom: 1rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 1px solid rgba(180, 137, 91, 0.3);
+}
+
+.porqueEscolher p {
+  font-size: 0.98rem;
+  text-align: left;
+}
+
+/* 6. Rodapé (Fundo Escuro + Textos Caramelo) */
+footer {
+  background-color: var(--marrom-cafe);
+  color: var(--caramelo-claro);
+  text-align: center;
+  padding: 2.5rem 1.5rem;
+  margin-top: 4rem;
+  border-top: 3px solid var(--caramelo);
+}
+
+footer h3 {
+  color: var(--caramelo);
+  font-size: 1.4rem;
+  margin-bottom: 1rem;
+}
+
+footer ul {
+  list-style: none;
+  margin: 0.8rem 0 1.5rem;
+}
+
+footer li {
+  list-style: none;
+  margin: 0.4rem 0;
+}
+
+footer p:last-child {
+  font-size: 0.85rem;
+  opacity: 0.8;
+  margin-top: 1rem;
+}
+
+/* 7. Responsividade para Celular */
+@media (max-width: 768px) {
+  header {
+    flex-direction: column;
+    gap: 1rem;
+    text-align: center;
+  }
+
+  header nav ul {
+    gap: 1rem;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  main h1 {
+    font-size: 1.8rem;
+    padding: 2.5rem 1rem;
+  }
+}
+.sobreContainer {
+  width: 90%;
+  max-width: 1100px;
+  margin: 3.5rem auto;
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+}
+
+.sobreTexto {
+  background-color: #ffffff;
+  padding: 2.5rem;
+  border-radius: 12px;
+  border-left: 6px solid var(--caramelo);
+  box-shadow: 0 6px 18px rgba(53, 33, 22, 0.08);
+}
+
+.sobreTexto h2 {
+  color: var(--marrom-cafe);
+  margin-bottom: 1rem;
+  font-size: 1.8rem;
+}
+
+.sobreTexto p {
+  margin-bottom: 1rem;
+  font-size: 1.05rem;
+}
+
+.sobreDestaques {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+}
+
+.destaqueItem {
+  background-color: var(--marrom-cafe);
+  color: var(--caramelo-claro);
+  padding: 2rem;
+  border-radius: 12px;
+  text-align: center;
+  border-bottom: 4px solid var(--caramelo);
+}
+
+.destaqueItem h3 {
+  color: var(--caramelo);
+  font-size: 2rem;
+  margin-bottom: 0.5rem;
+}
+
+/* --- PÁGINA PRODUTOS --- */
+.produtosGrid {
+  width: 90%;
+  max-width: 1300px;
+  margin: 3.5rem auto;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 2.5rem;
+}
+
+.produtoCard {
+  background-color: var(--marrom-cafe);
+  color: var(--caramelo-claro);
+  padding: 2.2rem;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border-top: 5px solid var(--caramelo);
+  box-shadow: 0 8px 20px rgba(53, 33, 22, 0.15);
+  transition: transform 0.3s ease;
+}
+
+.produtoCard:hover {
+  transform: translateY(-6px);
+}
+
+.produtoCard.destaqueCard {
+  background-color: var(--caramelo);
+  color: var(--marrom-cafe);
+  border-top-color: var(--marrom-cafe);
+}
+
+.tagTorra {
+  align-self: flex-start;
+  background-color: rgba(0, 0, 0, 0.25);
+  color: #ffffff;
+  padding: 0.3rem 0.8rem;
+  border-radius: 20px;
+  font-size: 0.8rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+.produtoCard h3 {
+  font-size: 1.5rem;
+  margin-bottom: 0.5rem;
+  color: var(--caramelo);
+}
+
+.produtoCard.destaqueCard h3 {
+  color: var(--marrom-cafe);
+}
+
+.produtoCard .notas {
+  font-weight: 600;
+  font-style: italic;
+  margin-bottom: 1rem;
+  opacity: 0.95;
+}
+
+.produtoCard .descricao {
+  font-size: 0.95rem;
+  margin-bottom: 1.8rem;
+}
+
+.produtoRodape {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(180, 137, 91, 0.3);
+}
+
+.produtoCard.destaqueCard .produtoRodape {
+  border-top-color: rgba(53, 33, 22, 0.25);
+}
+
+.preco {
+  font-size: 1.4rem;
+  font-weight: 800;
+}
+
+.btnComprar {
+  text-decoration: none;
+  background-color: var(--caramelo);
+  color: var(--marrom-cafe);
+  padding: 0.6rem 1.2rem;
+  border-radius: 6px;
+  font-weight: 700;
+  transition: opacity 0.2s;
+}
+
+.produtoCard.destaqueCard .btnComprar {
+  background-color: var(--marrom-cafe);
+  color: var(--caramelo);
+}
+
+.btnComprar:hover {
+  opacity: 0.85;
+}
+
+/* --- PÁGINA FALE CONOSCO --- */
+.contatoContainer {
+  width: 90%;
+  max-width: 650px;
+  margin: 3.5rem auto;
+}
+
+.formContato {
+  background-color: var(--marrom-cafe);
+  color: var(--caramelo-claro);
+  padding: 2.5rem;
+  border-radius: 12px;
+  border-top: 5px solid var(--caramelo);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  box-shadow: 0 8px 20px rgba(53, 33, 22, 0.15);
+}
+
+.formContato h2 {
+  color: var(--caramelo);
+  margin-bottom: 0.5rem;
+  text-align: center;
+}
+
+.formContato label {
+  font-weight: 600;
+  font-size: 0.95rem;
+}
+
+.formContato input,
+.formContato select,
+.formContato textarea {
+  width: 100%;
+  padding: 0.8rem;
+  border-radius: 6px;
+  border: 2px solid transparent;
+  background-color: var(--creme-fundo);
+  color: var(--texto-escuro);
+  font-family: inherit;
+  font-size: 1rem;
+}
+
+.formContato input:focus,
+.formContato select:focus,
+.formContato textarea:focus {
+  outline: none;
+  border-color: var(--caramelo);
+}
+
+.btnEnviar {
+  margin-top: 0.8rem;
+  padding: 1rem;
+  background-color: var(--caramelo);
+  color: var(--marrom-cafe);
+  border: none;
+  border-radius: 6px;
+  font-size: 1.1rem;
+  font-weight: 800;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.btnEnviar:hover {
+  background-color: var(--caramelo-claro);
+}
